@@ -120,6 +120,7 @@ function VoiceTranslatorScreen() {
         };
       }
     }
+    return undefined;
   }, []);
 
   // Text-to-Speech function that validates voice availability before playing

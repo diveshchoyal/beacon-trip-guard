@@ -64,6 +64,9 @@ function ProfilePage() {
 
   // Signed URLs cache for cards
   const [signedUrls, setSignedUrls] = useState<Record<string, string>>({});
+  const signedPassportUrl = signedUrls["passport"];
+  const signedVisaUrl = signedUrls["visa"];
+  const signedCitizenIdUrl = signedUrls["citizenId"];
 
   // Full-size image modal state
   const [viewingPhoto, setViewingPhoto] = useState<{
@@ -153,7 +156,7 @@ function ProfilePage() {
     let existingPhoto: string | null = null;
     if (type === "passport") {
       const p = wallet.passport;
-      existingPhoto = signedUrls.passport || p?.photoUrl || null;
+      existingPhoto = signedPassportUrl || p?.photoUrl || null;
       setDocForm({
         docNumber: p?.docNumber || "",
         fullName: p?.fullName || fullName || "",
@@ -168,7 +171,7 @@ function ProfilePage() {
       });
     } else if (type === "visa") {
       const v = wallet.visa;
-      existingPhoto = signedUrls.visa || v?.fileUrl || null;
+      existingPhoto = signedVisaUrl || v?.fileUrl || null;
       setDocForm({
         docNumber: v?.visaNumber || "",
         fullName: fullName || "",
@@ -183,7 +186,7 @@ function ProfilePage() {
       });
     } else if (type === "citizenId") {
       const c = wallet.citizenId;
-      existingPhoto = signedUrls.citizenId || c?.fileUrl || null;
+      existingPhoto = signedCitizenIdUrl || c?.fileUrl || null;
       setDocForm({
         docNumber: c?.idNumber || "",
         fullName: fullName || "",
@@ -313,7 +316,7 @@ function ProfilePage() {
         nationality: docForm.nationality.trim(),
         gender: docForm.gender.trim(),
         expiry: docForm.expiry,
-        photoUrl: finalPhotoPath,
+        ...(finalPhotoPath ? { photoUrl: finalPhotoPath } : {}),
         savedAt: now,
         verified: true,
       };
@@ -324,7 +327,7 @@ function ProfilePage() {
         destination: docForm.destination.trim(),
         validFrom: docForm.validFrom,
         expiry: docForm.expiry,
-        fileUrl: finalPhotoPath,
+        ...(finalPhotoPath ? { fileUrl: finalPhotoPath } : {}),
         savedAt: now,
       };
     } else if (editingDocType === "citizenId") {
@@ -332,7 +335,7 @@ function ProfilePage() {
         idNumber: docForm.docNumber.trim(),
         state: docForm.state.trim(),
         expiry: docForm.expiry,
-        fileUrl: finalPhotoPath,
+        ...(finalPhotoPath ? { fileUrl: finalPhotoPath } : {}),
         savedAt: now,
       };
     }
@@ -477,11 +480,11 @@ function ProfilePage() {
               {/* Photo Thumbnail + Details */}
               {wallet.passport ? (
                 <div className="flex items-start gap-3">
-                  {signedUrls.passport ? (
+                  {signedPassportUrl ? (
                     <div
                       onClick={() =>
                         setViewingPhoto({
-                          url: signedUrls.passport,
+                          url: signedPassportUrl,
                           title: "Passport Photo",
                           docNumber: wallet.passport?.docNumber || "",
                         })
@@ -489,7 +492,7 @@ function ProfilePage() {
                       className="relative h-16 w-16 rounded-xl overflow-hidden border border-[#F6B28F]/40 bg-white shadow-xs cursor-pointer group shrink-0"
                     >
                       <img
-                        src={signedUrls.passport}
+                        src={signedPassportUrl}
                         alt="Passport Preview"
                         className="h-full w-full object-cover group-hover:scale-105 transition-transform"
                         onError={(e) => {
@@ -527,12 +530,12 @@ function ProfilePage() {
 
             {/* Action Buttons */}
             <div className="flex items-center gap-1.5 pt-2 border-t border-black/5">
-              {wallet.passport && signedUrls.passport && (
+              {wallet.passport && signedPassportUrl && (
                 <button
                   type="button"
                   onClick={() =>
                     setViewingPhoto({
-                      url: signedUrls.passport,
+                      url: signedPassportUrl,
                       title: "Passport Photo",
                       docNumber: wallet.passport?.docNumber || "",
                     })
@@ -590,11 +593,11 @@ function ProfilePage() {
               {/* Photo Thumbnail + Details */}
               {wallet.visa ? (
                 <div className="flex items-start gap-3">
-                  {signedUrls.visa ? (
+                  {signedVisaUrl ? (
                     <div
                       onClick={() =>
                         setViewingPhoto({
-                          url: signedUrls.visa,
+                          url: signedVisaUrl,
                           title: "Travel Visa Photo",
                           docNumber: wallet.visa?.visaNumber || "",
                         })
@@ -602,7 +605,7 @@ function ProfilePage() {
                       className="relative h-16 w-16 rounded-xl overflow-hidden border border-[#F6B28F]/40 bg-white shadow-xs cursor-pointer group shrink-0"
                     >
                       <img
-                        src={signedUrls.visa}
+                        src={signedVisaUrl}
                         alt="Visa Preview"
                         className="h-full w-full object-cover group-hover:scale-105 transition-transform"
                         onError={(e) => {
@@ -639,12 +642,12 @@ function ProfilePage() {
 
             {/* Action Buttons */}
             <div className="flex items-center gap-1.5 pt-2 border-t border-black/5">
-              {wallet.visa && signedUrls.visa && (
+              {wallet.visa && signedVisaUrl && (
                 <button
                   type="button"
                   onClick={() =>
                     setViewingPhoto({
-                      url: signedUrls.visa,
+                      url: signedVisaUrl,
                       title: "Travel Visa Photo",
                       docNumber: wallet.visa?.visaNumber || "",
                     })
@@ -702,11 +705,11 @@ function ProfilePage() {
               {/* Photo Thumbnail + Details */}
               {wallet.citizenId ? (
                 <div className="flex items-start gap-3">
-                  {signedUrls.citizenId ? (
+                  {signedCitizenIdUrl ? (
                     <div
                       onClick={() =>
                         setViewingPhoto({
-                          url: signedUrls.citizenId,
+                          url: signedCitizenIdUrl,
                           title: "Citizen ID Photo",
                           docNumber: wallet.citizenId?.idNumber || "",
                         })
@@ -714,7 +717,7 @@ function ProfilePage() {
                       className="relative h-16 w-16 rounded-xl overflow-hidden border border-[#F6B28F]/40 bg-white shadow-xs cursor-pointer group shrink-0"
                     >
                       <img
-                        src={signedUrls.citizenId}
+                        src={signedCitizenIdUrl}
                         alt="Citizen ID Preview"
                         className="h-full w-full object-cover group-hover:scale-105 transition-transform"
                         onError={(e) => {
@@ -752,12 +755,12 @@ function ProfilePage() {
 
             {/* Action Buttons */}
             <div className="flex items-center gap-1.5 pt-2 border-t border-black/5">
-              {wallet.citizenId && signedUrls.citizenId && (
+              {wallet.citizenId && signedCitizenIdUrl && (
                 <button
                   type="button"
                   onClick={() =>
                     setViewingPhoto({
-                      url: signedUrls.citizenId,
+                      url: signedCitizenIdUrl,
                       title: "Citizen ID Photo",
                       docNumber: wallet.citizenId?.idNumber || "",
                     })

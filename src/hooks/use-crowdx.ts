@@ -143,7 +143,7 @@ export function useCrowdX({ userLat, userLng, hasLocationPermission = true }: Us
     function attemptConnection(endpointIndex: number) {
       if (!isSubscribed) return;
 
-      const endpoint = candidateEndpoints[endpointIndex] || candidateEndpoints[0];
+      const endpoint = candidateEndpoints[endpointIndex] || candidateEndpoints[0] || wsUrl;
 
       try {
         const ws = new WebSocket(endpoint);

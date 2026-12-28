@@ -127,7 +127,10 @@ function TouristMap() {
 
   const formattedTime = previewOptions.find((p) => p.mode === previewMode)?.timeDisplay || "Live";
   const activePreviewConfig =
-    previewOptions.find((p) => p.mode === previewMode) || previewOptions[0];
+    previewOptions.find((p) => p.mode === previewMode) || {
+      label: "Live",
+      timeDisplay: formattedTime,
+    };
 
   return (
     <div className="space-y-4">

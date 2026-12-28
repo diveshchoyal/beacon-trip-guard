@@ -108,8 +108,7 @@ function TouristHome() {
     connectionState: crowdConnectionState,
     retry: retryCrowd,
   } = useCrowdX({
-    userLat: coords?.lat,
-    userLng: coords?.lng,
+    ...(coords ? { userLat: coords.lat, userLng: coords.lng } : {}),
     hasLocationPermission: geoStatus !== "denied",
   });
 
@@ -411,9 +410,7 @@ function TouristHome() {
   };
 
   // Personalized dynamic name extracted from authenticated profile
-  const firstName = profile?.full_name?.trim()
-    ? profile.full_name.trim().split(" ")[0]
-    : "Traveler";
+  const firstName = profile?.full_name?.trim().split(" ")[0] || "Traveler";
 
   return (
     <div className="space-y-6 pb-28 lg:pb-12 text-[#1E1E1E]">

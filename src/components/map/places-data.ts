@@ -41,7 +41,7 @@ export const riskColor: Record<string, string> = {
 export const getPlaceImageUrl = (placeId: string) =>
   `https://picsum.photos/seed/${encodeURIComponent(placeId)}/800/600`;
 
-export const TAMIL_NADU_TOURIST_PLACES: TouristPlace[] = [
+export const TAMIL_NADU_TOURIST_PLACES: TouristPlace[] = ([
   // 1. Chennai - Marina Beach
   {
     id: "marina-beach",
@@ -679,7 +679,7 @@ export const TAMIL_NADU_TOURIST_PLACES: TouristPlace[] = [
       },
     ],
   },
-].map((place) => ({
+  ] satisfies TouristPlace[]).map((place) => ({
   ...place,
   imageUrl: getPlaceImageUrl(place.id),
 }));

@@ -355,11 +355,12 @@ export function classifyCrowdDensity(
 export function getCrowdXConfig() {
   const envObj = (import.meta as { env?: Record<string, string> }).env || {};
 
-  const rawApiUrl = envObj.VITE_CROWDX_API_URL || envObj.VITE_API_URL || "http://localhost:8000";
+  const rawApiUrl =
+    envObj["VITE_CROWDX_API_URL"] || envObj["VITE_API_URL"] || "http://localhost:8000";
 
   const cleanApiUrl = rawApiUrl.replace(/\/$/, "");
 
-  const rawWsUrl = envObj.VITE_CROWDX_WS_URL || cleanApiUrl.replace(/^http/, "ws");
+  const rawWsUrl = envObj["VITE_CROWDX_WS_URL"] || cleanApiUrl.replace(/^http/, "ws");
 
   const cleanWsUrl = rawWsUrl.replace(/\/$/, "");
 

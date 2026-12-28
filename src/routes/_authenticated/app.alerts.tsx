@@ -96,8 +96,7 @@ function AlertsModule() {
     connectionState: crowdConnectionState,
     retry: retryCrowd,
   } = useCrowdX({
-    userLat: coords?.lat,
-    userLng: coords?.lng,
+    ...(coords ? { userLat: coords.lat, userLng: coords.lng } : {}),
     hasLocationPermission: geoStatus !== "denied",
   });
 
@@ -255,6 +254,7 @@ function AlertsModule() {
       };
     } catch {
       // Ignore channel errors gracefully
+      return undefined;
     }
   }, [queryClient]);
 
@@ -487,7 +487,9 @@ function AlertsModule() {
           message: `Heavy pedestrian congestion detected at ${crowdMatchedLocation.name} (${crowdDetectedCount} people detected).`,
           whyExplanation: `Your GPS is within ${crowdDistanceKm?.toFixed(1) ?? "1.0"} km of a live CrowdX YOLO camera detecting high-density crowd volume exceeding safe capacity thresholds.`,
           locationName: crowdMatchedLocation.name,
-          distanceMeters: crowdDistanceKm ? Math.round(crowdDistanceKm * 1000) : undefined,
+          ...(crowdDistanceKm
+            ? { distanceMeters: Math.round(crowdDistanceKm * 1000) }
+            : {}),
           timestamp: now,
           recommendedAction:
             "Avoid entering the main gathering point; consider taking an alternate perimeter walkway.",
@@ -504,7 +506,9 @@ function AlertsModule() {
           message: `High visitor volume detected near ${crowdMatchedLocation.name} (${crowdDetectedCount} people).`,
           whyExplanation: `Real-time YOLO computer vision streams show active pedestrian accumulation near your sector.`,
           locationName: crowdMatchedLocation.name,
-          distanceMeters: crowdDistanceKm ? Math.round(crowdDistanceKm * 1000) : undefined,
+          ...(crowdDistanceKm
+            ? { distanceMeters: Math.round(crowdDistanceKm * 1000) }
+            : {}),
           timestamp: now,
           recommendedAction:
             "Keep your personal belongings secure and stay alert in crowded lanes.",
